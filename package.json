@@ -4,8 +4,8 @@
   "private": true,
   "description": "Laboratório de lógica de programação com JavaScript Vanilla e Tailwind CSS v4.",
   "scripts": {
-    "css:build": "tailwindcss -i ./src/shared/styles/main.css -o ./src/shared/styles/styles.css --minify",
-    "css:watch": "tailwindcss -i ./src/shared/styles/main.css -o ./src/shared/styles/styles.css --watch"
+    "css:build": "tailwindcss -i ./shared/styles/main.css -o ./shared/styles/styles.css --minify",
+    "css:watch": "tailwindcss -i ./shared/styles/main.css -o ./shared/styles/styles.css --watch"
   },
   "keywords": [
     "javascript",

@@ -42,7 +42,7 @@ A proposta é consolidar os fundamentos da programação por meio de projetos pe
 | **Vanilla JavaScript (ES6+)** | Linguagem e lógica de todas as páginas |
 | **Tailwind CSS v4** | Estilização compilada pela CLI oficial (`@tailwindcss/cli`) |
 | **Phosphor Icons** | Ícones da interface (versão fixada) |
-| **GitHub Pages** | Hospedagem estática da pasta `src/` via GitHub Actions |
+| **GitHub Pages** | Hospedagem estática da raiz do repositório (branch `main`, `/(root)`) |
 
 Não há React, Vue ou qualquer framework de UI.
 
@@ -52,30 +52,26 @@ Não há React, Vue ou qualquer framework de UI.
 
 ```text
 LogicJS.Lab/
-├── src/
-│   ├── index.html                 # Hub (menu principal)
-│   ├── fundamentos/               # trilha de 00 a 14
-│   │   ├── 01-variaveis/
-│   │   │   ├── index.html
-│   │   │   ├── script.js
-│   │   │   └── README.md
-│   │   └── ...                    # até 14-classes-poo
-│   ├── projetos/                  # 6 mini-projetos
-│   │   ├── calculadora/
-│   │   ├── color-changer/
-│   │   ├── counter/
-│   │   ├── jogo-do-clique/
-│   │   └── reviews/
-│   ├── shared/
-│   │   ├── logger.js              # utilitário global LogJS
-│   │   └── styles/
-│   │       ├── main.css           # entrada do Tailwind CSS v4 + @theme
-│   │       └── styles.css         # CSS compilado (npm run css:build)
-│   └── img/                       # favicons SVG dos módulos e avatar
-│
-├── .github/
-│   └── workflows/
-│       └── pages.yml              # deploy de src/ no GitHub Pages
+├── index.html                     # Hub (menu principal)
+├── fundamentos/                   # trilha de 00 a 14
+│   ├── 01-variaveis/
+│   │   ├── index.html
+│   │   ├── script.js
+│   │   └── README.md
+│   └── ...                        # até 14-classes-poo
+├── projetos/                      # 6 mini-projetos
+│   ├── calculadora/
+│   ├── color-changer/
+│   ├── counter/
+│   ├── jogo-do-clique/
+│   ├── reviews/
+│   └── task-manager/
+├── shared/
+│   ├── logger.js                  # utilitário global LogJS
+│   └── styles/
+│       ├── main.css               # entrada do Tailwind CSS v4 + @theme
+│       └── styles.css             # CSS compilado (npm run css:build)
+├── img/                           # favicons SVG dos módulos e avatar
 │
 ├── package.json
 └── README.md
@@ -91,21 +87,21 @@ Rotas: `/fundamentos/<slug>/`
 
 | # | Módulo | Slug | Conceito principal |
 |---|---|---|---|
-| 00 | Hello World | [`00-hello-world`](./src/fundamentos/00-hello-world/) | Primeiro código, console e DOM |
-| 01 | Variáveis | [`01-variaveis`](./src/fundamentos/01-variaveis/) | `var`, `let`, `const`, escopo e reatribuição |
-| 02 | Tipos Primitivos | [`02-tipos-primitivos`](./src/fundamentos/02-tipos-primitivos/) | `typeof`, `String`, `Number`, `Boolean`, `null` e `undefined` |
-| 03 | Operadores Lógicos | [`03-operadores-logicos`](./src/fundamentos/03-operadores-logicos/) | Aritmética, comparação e `AND`, `OR`, `NOT` |
-| 04 | Tabela Verdade | [`04-tabela-verdade`](./src/fundamentos/04-tabela-verdade/) | `&&`, `||`, `!` e tabela verdade interativa |
-| 05 | Estruturas Condicionais | [`05-estruturas-condicionais`](./src/fundamentos/05-estruturas-condicionais/) | `if/else`, `else if` e `switch case` |
-| 06 | Estruturas de Repetição | [`06-estruturas-repeticao`](./src/fundamentos/06-estruturas-repeticao/) | `for` e `while` |
-| 07 | Funções | [`07-funcoes`](./src/fundamentos/07-funcoes/) | Parâmetros, retorno e reutilização |
-| 08 | Arrays | [`08-arrays`](./src/fundamentos/08-arrays/) | `push`, `pop`, `unshift`, `shift` e `forEach` |
-| 09 | Estrutura de Dados | [`09-estrutura-dados`](./src/fundamentos/09-estrutura-dados/) | Arrays de objetos, validação e renderização |
-| 10 | Manipulação DOM | [`10-manipulacao-dom`](./src/fundamentos/10-manipulacao-dom/) | Seleção, estilos, teclado e tempo real |
-| 11 | Consumo de API | [`11-consumo-api`](./src/fundamentos/11-consumo-api/) | Fetch API, Promises, `async/await` e erros |
-| 12 | Armazenamento Local | [`12-armazenamento-local`](./src/fundamentos/12-armazenamento-local/) | `localStorage`, JSON e CRUD no Front-end |
-| 13 | ES6 Moderno | [`13-es6-moderno`](./src/fundamentos/13-es6-moderno/) | Desestruturação, spread/rest, `?.`, `??` e templates |
-| 14 | Classes & POO | [`14-classes-poo`](./src/fundamentos/14-classes-poo/) | `class`, campos privados, getters e encapsulamento |
+| 00 | Hello World | [`00-hello-world`](./fundamentos/00-hello-world/) | Primeiro código, console e DOM |
+| 01 | Variáveis | [`01-variaveis`](./fundamentos/01-variaveis/) | `var`, `let`, `const`, escopo e reatribuição |
+| 02 | Tipos Primitivos | [`02-tipos-primitivos`](./fundamentos/02-tipos-primitivos/) | `typeof`, `String`, `Number`, `Boolean`, `null` e `undefined` |
+| 03 | Operadores Lógicos | [`03-operadores-logicos`](./fundamentos/03-operadores-logicos/) | Aritmética, comparação e `AND`, `OR`, `NOT` |
+| 04 | Tabela Verdade | [`04-tabela-verdade`](./fundamentos/04-tabela-verdade/) | `&&`, `||`, `!` e tabela verdade interativa |
+| 05 | Estruturas Condicionais | [`05-estruturas-condicionais`](./fundamentos/05-estruturas-condicionais/) | `if/else`, `else if` e `switch case` |
+| 06 | Estruturas de Repetição | [`06-estruturas-repeticao`](./fundamentos/06-estruturas-repeticao/) | `for` e `while` |
+| 07 | Funções | [`07-funcoes`](./fundamentos/07-funcoes/) | Parâmetros, retorno e reutilização |
+| 08 | Arrays | [`08-arrays`](./fundamentos/08-arrays/) | `push`, `pop`, `unshift`, `shift` e `forEach` |
+| 09 | Estrutura de Dados | [`09-estrutura-dados`](./fundamentos/09-estrutura-dados/) | Arrays de objetos, validação e renderização |
+| 10 | Manipulação DOM | [`10-manipulacao-dom`](./fundamentos/10-manipulacao-dom/) | Seleção, estilos, teclado e tempo real |
+| 11 | Consumo de API | [`11-consumo-api`](./fundamentos/11-consumo-api/) | Fetch API, Promises, `async/await` e erros |
+| 12 | Armazenamento Local | [`12-armazenamento-local`](./fundamentos/12-armazenamento-local/) | `localStorage`, JSON e CRUD no Front-end |
+| 13 | ES6 Moderno | [`13-es6-moderno`](./fundamentos/13-es6-moderno/) | Desestruturação, spread/rest, `?.`, `??` e templates |
+| 14 | Classes & POO | [`14-classes-poo`](./fundamentos/14-classes-poo/) | `class`, campos privados, getters e encapsulamento |
 
 ## 🚀 Projetos práticos (5)
 
@@ -113,12 +109,12 @@ Rotas: `/projetos/<nome>/`
 
 | Projeto | Rota | Conceitos principais |
 |---|---|---|
-| **Calculadora** | [`/projetos/calculadora/`](./src/projetos/calculadora/) | Validação de expressões e avaliador próprio (sem `eval`) |
-| **Color Changer** | [`/projetos/color-changer/`](./src/projetos/color-changer/) | Manipulação do DOM e estilos via eventos |
-| **Counter** | [`/projetos/counter/`](./src/projetos/counter/) | Estado simples e atualização da interface |
-| **Jogo do Clique** | [`/projetos/jogo-do-clique/`](./src/projetos/jogo-do-clique/) | Eventos de mouse e posicionamento absoluto |
-| **Reviews** | [`/projetos/reviews/`](./src/projetos/reviews/) | Arrays de objetos, índices e aleatoriedade |
-| **Task Manager** | [`/projetos/task-manager/`](./src/projetos/task-manager/) | POO, filtros, validação e persistência em `localStorage` |
+| **Calculadora** | [`/projetos/calculadora/`](./projetos/calculadora/) | Validação de expressões e avaliador próprio (sem `eval`) |
+| **Color Changer** | [`/projetos/color-changer/`](./projetos/color-changer/) | Manipulação do DOM e estilos via eventos |
+| **Counter** | [`/projetos/counter/`](./projetos/counter/) | Estado simples e atualização da interface |
+| **Jogo do Clique** | [`/projetos/jogo-do-clique/`](./projetos/jogo-do-clique/) | Eventos de mouse e posicionamento absoluto |
+| **Reviews** | [`/projetos/reviews/`](./projetos/reviews/) | Arrays de objetos, índices e aleatoriedade |
+| **Task Manager** | [`/projetos/task-manager/`](./projetos/task-manager/) | POO, filtros, validação e persistência em `localStorage` |
 
 ---
 
@@ -202,17 +198,17 @@ Requer **Node.js** e **npm** instalados.
 ```bash
 npm install       # instala as dependências
 
-npm run css:build # compila o Tailwind em src/shared/styles/styles.css
+npm run css:build # compila o Tailwind em shared/styles/styles.css
 npm run css:watch # recompila automaticamente durante o desenvolvimento
 ```
 
-O CSS compilado é versionado, então o site funciona sem build. Para navegar, sirva a pasta `src/` com qualquer servidor estático (ex.: Live Server do VS Code ou `npx serve src`) e abra o `index.html` do Hub. Também é possível abrir `src/index.html` diretamente no navegador: todos os caminhos são relativos e os scripts são clássicos.
+O CSS compilado é versionado, então o site funciona sem build. Para navegar, sirva a raiz do repositório com qualquer servidor estático (ex.: Live Server do VS Code ou `npx serve .`) e abra o `index.html` do Hub. Também é possível abrir `index.html` diretamente no navegador: todos os caminhos são relativos e os scripts são clássicos.
 
 ---
 
 ## ☁️ Deploy (GitHub Pages)
 
-O site é 100% estático: o workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publica a pasta `src/` no GitHub Pages a cada push na `main`, usando `actions/upload-pages-artifact` e `actions/deploy-pages`. Não há bundler nem build de JavaScript; apenas o CSS do Tailwind, que já é versionado em `src/shared/styles/styles.css`.
+O site é 100% estático e é publicado diretamente da branch `main`, da raiz do repositório (`/(root)`), sem workflow de Actions. O CSS do Tailwind já é versionado em `shared/styles/styles.css`: rode `npm run css:build` quando mudar classes ou o tema e faça push.
 
 > Em repositório de projeto (`usuario.github.io/repo`), todos os caminhos são relativos (`./` e `../../`), o que mantém CSS, favicons e scripts funcionando no subdiretório do Pages.
 
