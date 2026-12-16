@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Content Security Policy: restringe origens de scripts, estilos e fontes -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://unpkg.com; font-src 'self' data: https://unpkg.com; img-src 'self' data: https://placehold.co; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Hello World | LogicJS.Lab</title>
+    <link rel="icon" href="../../img/hello-world.svg" type="image/svg+xml">
+
+    <!-- Tailwind CSS v4 (shared/styles/styles.css) -->
+    <link rel="stylesheet" href="../../shared/styles/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
+</head>
+<body class="bg-bg-primary text-text-primary min-h-screen flex items-center justify-center px-4 pb-6 pt-24 sm:px-6 sm:pb-8 sm:pt-6 relative font-mono">
+
+    <!-- Botão Voltar -->
+    <a href="../../index.html" class="fixed top-4 left-4 sm:top-6 sm:left-6 inline-flex items-center gap-2 bg-bg-secondary border border-border-color px-4 py-3 rounded-lg font-semibold text-sm hover:bg-accent hover:text-bg-primary transition-colors z-50">
+        <i class="ph ph-arrow-left"></i> Voltar ao Menu
+    </a>
+
+    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Área do Código -->
+        <div class="bg-code-bg border border-border-color rounded-xl p-6 shadow-xl overflow-hidden">
+            <h2 class="text-xl mb-4 text-accent flex items-center gap-2">
+                <i class="ph ph-code"></i> script.js
+            </h2>
+            <pre class="text-sm leading-relaxed text-slate-300 overflow-x-auto">
+<span class="text-keyword">const</span> input = document.<span class="text-method">getElementById</span>(<span class="text-string">'input-nome'</span>);
+<span class="text-keyword">const</span> saudacao = document.<span class="text-method">querySelector</span>(<span class="text-string">'#saudacao'</span>);
+
+<span class="text-keyword">function</span> <span class="text-function-name">saudar</span>() {
+    <span class="text-keyword">const</span> nome = input.value.<span class="text-method">trim</span>() || <span class="text-string">'visitante'</span>;
+    saudacao.<span class="text-method">textContent</span> = <span class="text-string">`Olá, ${nome}!`</span>;
+    console.<span class="text-method">log</span>(<span class="text-string">'Saudação exibida'</span>, nome);
+}
+
+document.<span class="text-method">getElementById</span>(<span class="text-string">'btn-saudar'</span>)
+    .<span class="text-method">addEventListener</span>(<span class="text-string">'click'</span>, saudar);
+            </pre>
+        </div>
+
+        <!-- Área Interativa -->
+        <div class="flex flex-col gap-4">
+            <div class="bg-bg-secondary border border-border-color rounded-xl p-6 flex flex-col gap-4">
+                <h2 class="text-xl text-accent flex items-center gap-2">
+                    <i class="ph ph-cursor-click"></i> Primeiro Contato
+                </h2>
+
+                <div>
+                    <label for="input-nome" class="block text-sm text-text-secondary mb-1">Seu nome</label>
+                    <input type="text" id="input-nome" value="Davi" class="w-full bg-bg-primary border border-border-color rounded p-3 text-white focus:border-accent outline-none">
+                </div>
+
+                <p id="saudacao" class="bg-black/40 border border-border-color rounded-lg p-4 text-center text-lg text-accent min-h-[60px] flex items-center justify-center break-words">
+                    Olá, Davi! Bem-vindo ao LogicJS.Lab.
+                </p>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <button type="button" id="btn-saudar" class="bg-accent text-bg-primary font-bold py-3 rounded-lg hover:bg-accent-hover transition flex items-center justify-center gap-2">
+                        <i class="ph ph-hand-waving"></i> Saudar na tela
+                    </button>
+                    <button type="button" id="btn-console" class="bg-bg-primary border border-border-color hover:border-accent p-3 rounded-lg text-left transition-all flex items-center justify-between group">
+                        <span>Testar saídas no console</span>
+                        <i class="ph ph-play-circle text-accent opacity-0 group-hover:opacity-100"></i>
+                    </button>
+                    <button type="button" id="btn-reset" class="bg-bg-primary border border-border-color hover:border-red-400 p-3 rounded-lg text-left transition-all flex items-center justify-between group">
+                        <span>Resetar estado inicial</span>
+                        <i class="ph ph-arrow-counter-clockwise text-red-400 opacity-0 group-hover:opacity-100"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-bg-secondary border border-border-color rounded-xl p-6">
+                <h2 class="text-xl mb-4 text-accent flex items-center gap-2">
+                    <i class="ph ph-terminal-window"></i> Console Virtual
+                </h2>
+                <div id="console-output" class="bg-black/50 rounded-lg p-4 font-mono text-sm text-green-400 overflow-y-auto h-40 break-words">
+                    <p class="text-gray-500">// Clique em "Testar saídas no console"...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../shared/logger.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>
