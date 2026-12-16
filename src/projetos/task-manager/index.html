@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Content Security Policy: restringe origens de scripts, estilos e fontes -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://unpkg.com; font-src 'self' data: https://unpkg.com; img-src 'self' data: https://placehold.co; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Task Manager | LogicJS.Lab</title>
+
+    <link rel="icon" href="../../img/task-manager.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="../../shared/styles/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css">
+</head>
+<body class="bg-bg-primary text-text-primary min-h-screen flex items-start sm:items-center justify-center px-4 pb-6 pt-24 sm:px-6 sm:pb-8 sm:pt-6 relative">
+
+    <!-- Botão Voltar -->
+    <a href="../../index.html" class="fixed top-4 left-4 sm:top-6 sm:left-6 inline-flex items-center gap-2 bg-bg-secondary border border-border-color px-4 py-3 rounded-lg font-semibold text-sm hover:bg-accent hover:text-bg-primary transition-colors z-50">
+        <i class="ph ph-arrow-left"></i> Voltar ao Menu
+    </a>
+
+    <main class="w-full max-w-3xl">
+        <header class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-accent flex items-center justify-center gap-2">
+                <i class="ph ph-check-square-offset"></i> Task Manager
+            </h1>
+            <p class="text-text-secondary text-sm mt-1">POO, filtros e persistência local com JavaScript Vanilla.</p>
+        </header>
+
+        <!-- Formulário -->
+        <form id="form-tarefa" class="bg-bg-secondary border border-border-color rounded-xl p-4 sm:p-6 mb-6" novalidate>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" id="input-titulo" maxlength="120" placeholder="O que precisa ser feito?" aria-label="Título da tarefa"
+                    class="flex-1 bg-bg-primary border border-border-color rounded p-3 text-white focus:border-accent outline-none">
+                <select id="select-prioridade" aria-label="Prioridade"
+                    class="bg-bg-primary border border-border-color rounded p-3 text-white focus:border-accent outline-none">
+                    <option value="alta">Alta</option>
+                    <option value="media" selected>Média</option>
+                    <option value="baixa">Baixa</option>
+                </select>
+                <button type="submit" class="bg-accent text-bg-primary font-bold py-3 px-5 rounded-lg hover:bg-accent-hover transition flex items-center justify-center gap-2">
+                    <i class="ph ph-plus"></i> Adicionar
+                </button>
+            </div>
+            <p id="erro-form" class="text-red-400 text-sm mt-2 hidden" role="alert"></p>
+        </form>
+
+        <!-- Resumo -->
+        <section class="grid grid-cols-3 gap-3 mb-6" aria-label="Resumo das tarefas">
+            <div class="bg-bg-secondary border border-border-color rounded-xl p-4 text-center">
+                <span id="stat-total" class="block text-2xl font-bold text-accent">0</span>
+                <span class="text-xs text-text-secondary uppercase">Total</span>
+            </div>
+            <div class="bg-bg-secondary border border-border-color rounded-xl p-4 text-center">
+                <span id="stat-pendentes" class="block text-2xl font-bold text-yellow-400">0</span>
+                <span class="text-xs text-text-secondary uppercase">Pendentes</span>
+            </div>
+            <div class="bg-bg-secondary border border-border-color rounded-xl p-4 text-center">
+                <span id="stat-concluidas" class="block text-2xl font-bold text-green-400">0</span>
+                <span class="text-xs text-text-secondary uppercase">Concluídas</span>
+            </div>
+        </section>
+
+        <!-- Filtros -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar tarefas">
+                <button type="button" data-filtro="todas" class="px-3 py-2 rounded-lg text-sm font-semibold transition">Todas</button>
+                <button type="button" data-filtro="pendentes" class="px-3 py-2 rounded-lg text-sm font-semibold transition">Pendentes</button>
+                <button type="button" data-filtro="concluidas" class="px-3 py-2 rounded-lg text-sm font-semibold transition">Concluídas</button>
+            </div>
+            <button type="button" id="btn-limpar-concluidas" class="px-3 py-2 rounded-lg text-sm font-semibold border border-border-color text-text-secondary hover:border-red-400 hover:text-red-400 transition disabled:opacity-40 disabled:cursor-not-allowed min-h-[44px]">
+                <i class="ph ph-trash"></i> Limpar concluídas
+            </button>
+        </div>
+
+        <!-- Lista -->
+        <ul id="lista-tarefas" class="space-y-3"></ul>
+
+        <div id="lista-vazia" class="text-center text-text-secondary py-10 italic border border-dashed border-border-color rounded-xl">
+            Nenhuma tarefa por aqui.<br>Adicione a primeira acima!
+        </div>
+
+        <p id="feedback" class="text-sm text-text-secondary mt-4 min-h-[20px]" aria-live="polite"></p>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+</html>

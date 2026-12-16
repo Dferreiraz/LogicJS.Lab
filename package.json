@@ -1,0 +1,21 @@
+{
+  "name": "logicjs-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratório de lógica de programação com JavaScript Vanilla e Tailwind CSS v4.",
+  "scripts": {
+    "css:build": "tailwindcss -i ./src/shared/styles/main.css -o ./src/shared/styles/styles.css --minify",
+    "css:watch": "tailwindcss -i ./src/shared/styles/main.css -o ./src/shared/styles/styles.css --watch"
+  },
+  "keywords": [
+    "javascript",
+    "logic",
+    "frontend-lab"
+  ],
+  "author": "Dferreira",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

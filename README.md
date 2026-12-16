@@ -4,28 +4,13 @@
 
 <p align="center">
   <strong>Laboratório de Lógica de Programação com JavaScript</strong><br>
-  <em>Front-End • Vanilla JavaScript • Em evolução</em>
+  <em>Front-End • Vanilla JavaScript ES6+ • Tailwind CSS v4 • GitHub Pages</em>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black" alt="JavaScript ES6+">
-  <img src="https://img.shields.io/badge/Status-Em_desenvolvimento-orange?style=flat" alt="Status">
-</p>
-
-<p align="center">
-  •
-  <a href="#-sobre-o-projeto">Sobre</a> •
-  <a href="#-projetos">Projetos</a> •
-  <a href="#-arquitetura-compartilhada">Arquitetura</a> •
-  <a href="#-segurança">Segurança</a> •
-  <br>
-  •
-  <a href="#-como-executar-o-projeto">Como executar</a> •
-  <a href="#-tecnologias">Tecnologias</a> •
-  <a href="#-estrutura-do-projeto">Estrutura</a> •
-  <a href="#-autor">Autor</a> •
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/GitHub_Pages-181717?style=flat&logo=github&logoColor=white" alt="GitHub Pages">
 </p>
 
 ---
@@ -34,7 +19,7 @@
 
 O **LogicJS.Lab** é um laboratório de estudos dedicado à lógica de programação e aos fundamentos do JavaScript Vanilla.
 
-O projeto reúne miniaplicações interativas desenvolvidas para praticar conceitos essenciais do desenvolvimento Front-End, desde operações matemáticas e estruturas condicionais até manipulação do DOM, gerenciamento de eventos e atualização dinâmica da interface.
+O projeto reúne **21 miniaplicações interativas** (15 módulos de fundamentos + 6 projetos práticos) desenvolvidas para praticar conceitos essenciais do desenvolvimento Front-End, desde operações matemáticas e estruturas condicionais até manipulação do DOM, gerenciamento de eventos e atualização dinâmica da interface.
 
 A proposta é consolidar os fundamentos da programação por meio de projetos pequenos, progressivos e funcionais, construindo uma base sólida para o desenvolvimento de aplicações web mais complexas.
 
@@ -50,94 +35,112 @@ A proposta é consolidar os fundamentos da programação por meio de projetos pe
 
 ---
 
-## 🚀 Projetos
+## 🛠 Stack
 
-O laboratório reúne **16 miniaplicações**, cada uma com foco em conceitos específicos da programação.
+| Ferramenta | Papel |
+|---|---|
+| **Vanilla JavaScript (ES6+)** | Linguagem e lógica de todas as páginas |
+| **Tailwind CSS v4** | Estilização compilada pela CLI oficial (`@tailwindcss/cli`) |
+| **Phosphor Icons** | Ícones da interface (versão fixada) |
+| **GitHub Pages** | Hospedagem estática da pasta `src/` via GitHub Actions |
 
-| Projeto | Conceitos principais | Acessar |
-|---|---|---|
-| **Calculadora** | Operações matemáticas, validação de expressões e avaliador próprio (sem `eval`). | [Abrir](./calculadora/index.html) |
-| **Color Changer** | Manipulação do DOM, eventos e alteração dinâmica de estilos. | [Abrir](./color-changer/index.html) |
-| **Counter** | Variáveis, eventos, controle de estado e atualização da interface. | [Abrir](./counter/index.html) |
-| **Jogo do Clique** | Eventos de mouse, posicionamento absoluto e tempo de reação. | [Abrir](./jogo-do-clique/index.html) |
-| **Reviews** | Arrays de objetos, índices e navegação dinâmica entre avaliações. | [Abrir](./reviews/index.html) |
-| **Variáveis** | `var`, `let` e `const`, escopo e reatribuição. | [Abrir](./variaveis/index.html) |
-| **Funções** | Parâmetros, retorno e reutilização de blocos de código. | [Abrir](./funcoes/index.html) |
-| **Arrays** | `push`, `pop`, `unshift`, `shift` e `forEach`. | [Abrir](./arrays/index.html) |
-| **Operadores** | Aritmética, comparação e lógica booleana (`AND`, `OR`, `NOT`). | [Abrir](./operadores/index.html) |
-| **Loops & Repetição** | `for` e `while` para automatizar tarefas e percorrer dados. | [Abrir](./estrutura-de-repeticao/index.html) |
-| **Condicionais** | `if/else`, `else if` e `switch case` em cenários reais. | [Abrir](./estruturas-condicionais/index.html) |
-| **Estrutura de Dados** | Arrays de objetos, validação e renderização segura de registros. | [Abrir](./estrutura-dados/index.html) |
-| **Tipos de Dados** | `typeof`, `String`, `Number`, `Boolean`, `null` e `undefined`. | [Abrir](./tipo-de-dados/index.html) |
-| **Manipulação DOM** | Seleção de elementos, estilos, teclado e atualização em tempo real. | [Abrir](./manipulacao-dom/index.html) |
-| **Consumo de API** | Requisições externas com Fetch API, Promises, `async/await` e tratamento de erros. | [Abrir](./consumo-api/index.html) |
-| **Local Storage** | Persistência no navegador com Web Storage API, JSON (`stringify`/`parse`) e CRUD no Front-end. | [Abrir](./local-storage/index.html) |
+Não há React, Vue ou qualquer framework de UI.
 
 ---
 
-## 🧩 Arquitetura compartilhada
-
-A partir da refatoração DRY, o que era repetido em cada página foi centralizado na pasta [`shared/`](./shared):
+## 📂 Estrutura de pastas
 
 ```text
-shared/
-├── tailwind-config.js   → tema Tailwind único (cores e tipografia)
-├── logger.js            → utilitário global LogJS
-└── assets/              → 18 SVGs (favicons e ícones de interface)
+LogicJS.Lab/
+├── src/
+│   ├── index.html                 # Hub (menu principal)
+│   ├── fundamentos/               # trilha de 00 a 14
+│   │   ├── 01-variaveis/
+│   │   │   ├── index.html
+│   │   │   ├── script.js
+│   │   │   └── README.md
+│   │   └── ...                    # até 14-classes-poo
+│   ├── projetos/                  # 6 mini-projetos
+│   │   ├── calculadora/
+│   │   ├── color-changer/
+│   │   ├── counter/
+│   │   ├── jogo-do-clique/
+│   │   └── reviews/
+│   ├── shared/
+│   │   ├── logger.js              # utilitário global LogJS
+│   │   └── styles/
+│   │       ├── main.css           # entrada do Tailwind CSS v4 + @theme
+│   │       └── styles.css         # CSS compilado (npm run css:build)
+│   └── img/                       # favicons SVG dos módulos e avatar
+│
+├── .github/
+│   └── workflows/
+│       └── pages.yml              # deploy de src/ no GitHub Pages
+│
+├── package.json
+└── README.md
 ```
 
-### Tema Tailwind centralizado
+Cada módulo/projeto é independente: `index.html` + seus próprios arquivos na mesma pasta.
 
-Cada HTML carrega o CDN do Tailwind e, logo depois, o mesmo arquivo de configuração:
+---
 
-```html
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="../shared/tailwind-config.js"></script>
-```
+## 🧩 Fundamentos (trilha 00 a 14)
 
-Na página inicial (`index.html`), o caminho é `./shared/tailwind-config.js`. O tema é um superset de todas as configurações que antes estavam duplicadas em cada `<head>`.
+Rotas: `/fundamentos/<slug>/`
 
-### Logger compartilhado (`LogJS`)
+| # | Módulo | Slug | Conceito principal |
+|---|---|---|---|
+| 00 | Hello World | [`00-hello-world`](./src/fundamentos/00-hello-world/) | Primeiro código, console e DOM |
+| 01 | Variáveis | [`01-variaveis`](./src/fundamentos/01-variaveis/) | `var`, `let`, `const`, escopo e reatribuição |
+| 02 | Tipos Primitivos | [`02-tipos-primitivos`](./src/fundamentos/02-tipos-primitivos/) | `typeof`, `String`, `Number`, `Boolean`, `null` e `undefined` |
+| 03 | Operadores Lógicos | [`03-operadores-logicos`](./src/fundamentos/03-operadores-logicos/) | Aritmética, comparação e `AND`, `OR`, `NOT` |
+| 04 | Tabela Verdade | [`04-tabela-verdade`](./src/fundamentos/04-tabela-verdade/) | `&&`, `||`, `!` e tabela verdade interativa |
+| 05 | Estruturas Condicionais | [`05-estruturas-condicionais`](./src/fundamentos/05-estruturas-condicionais/) | `if/else`, `else if` e `switch case` |
+| 06 | Estruturas de Repetição | [`06-estruturas-repeticao`](./src/fundamentos/06-estruturas-repeticao/) | `for` e `while` |
+| 07 | Funções | [`07-funcoes`](./src/fundamentos/07-funcoes/) | Parâmetros, retorno e reutilização |
+| 08 | Arrays | [`08-arrays`](./src/fundamentos/08-arrays/) | `push`, `pop`, `unshift`, `shift` e `forEach` |
+| 09 | Estrutura de Dados | [`09-estrutura-dados`](./src/fundamentos/09-estrutura-dados/) | Arrays de objetos, validação e renderização |
+| 10 | Manipulação DOM | [`10-manipulacao-dom`](./src/fundamentos/10-manipulacao-dom/) | Seleção, estilos, teclado e tempo real |
+| 11 | Consumo de API | [`11-consumo-api`](./src/fundamentos/11-consumo-api/) | Fetch API, Promises, `async/await` e erros |
+| 12 | Armazenamento Local | [`12-armazenamento-local`](./src/fundamentos/12-armazenamento-local/) | `localStorage`, JSON e CRUD no Front-end |
+| 13 | ES6 Moderno | [`13-es6-moderno`](./src/fundamentos/13-es6-moderno/) | Desestruturação, spread/rest, `?.`, `??` e templates |
+| 14 | Classes & POO | [`14-classes-poo`](./src/fundamentos/14-classes-poo/) | `class`, campos privados, getters e encapsulamento |
 
-Os módulos que possuem console virtual usam a API global definida em [`shared/logger.js`](./shared/logger.js):
+## 🚀 Projetos práticos (5)
 
-```js
-LogJS.append('console-output', 'mensagem');        // linha padrão
-LogJS.append('console-output', 'falha', { type: 'error' }); // linha vermelha
-LogJS.clear('console-output');                     // limpa o console
-LogJS.status('status-log', 'Tema aplicado');       // status com fade
-```
+Rotas: `/projetos/<nome>/`
 
-Módulos que usam o logger: `variaveis`, `funcoes`, `arrays`, `estrutura-dados`, `estrutura-de-repeticao` e `manipulacao-dom`. O `logger.js` é sempre carregado **antes** do `script.js` da página.
-
-### Assets centralizados
-
-Todos os favicons e ícones de interface ficam em `shared/assets/`. Os HTMLs referenciam, por exemplo:
-
-```html
-<link rel="shortcut icon" href="../shared/assets/arrays.svg" type="image/x-icon">
-```
+| Projeto | Rota | Conceitos principais |
+|---|---|---|
+| **Calculadora** | [`/projetos/calculadora/`](./src/projetos/calculadora/) | Validação de expressões e avaliador próprio (sem `eval`) |
+| **Color Changer** | [`/projetos/color-changer/`](./src/projetos/color-changer/) | Manipulação do DOM e estilos via eventos |
+| **Counter** | [`/projetos/counter/`](./src/projetos/counter/) | Estado simples e atualização da interface |
+| **Jogo do Clique** | [`/projetos/jogo-do-clique/`](./src/projetos/jogo-do-clique/) | Eventos de mouse e posicionamento absoluto |
+| **Reviews** | [`/projetos/reviews/`](./src/projetos/reviews/) | Arrays de objetos, índices e aleatoriedade |
+| **Task Manager** | [`/projetos/task-manager/`](./src/projetos/task-manager/) | POO, filtros, validação e persistência em `localStorage` |
 
 ---
 
 ## 🔐 Segurança
 
-As páginas aplicam um conjunto de práticas defensivas compatíveis com a execução estática no navegador:
+As páginas aplicam um conjunto de práticas defensivas compatíveis com a execução estática no navegador.
 
 ### Content Security Policy (CSP)
 
-Todos os 17 HTMLs possuem uma meta tag de CSP no `<head>`, restringindo as origens permitidas:
+Todos os 22 HTMLs possuem uma meta tag de CSP no `<head>`, restringindo as origens permitidas:
 
-- `script-src`: apenas o próprio site e o CDN do Tailwind.
+- `script-src`: apenas scripts do próprio site (sem CDN e sem `eval`).
 - `style-src` / `font-src`: o próprio site e o CDN dos ícones Phosphor.
-- `img-src`: o próprio site e o serviço de imagens placeholder.
+- `img-src`: o próprio site, dados embutidos e o serviço de imagens placeholder.
+- `connect-src`: o próprio site e, no `consumo-api`, as APIs externas.
 - `object-src 'none'`, `base-uri 'self'` e `form-action 'self'`.
 
 ### Proteção contra XSS
 
 - Os dados de usuário **não são interpolados em `innerHTML`**.
-- Cards e resultados são montados com `document.createElement()` e preenchidos com `.textContent`, que trata o conteúdo como texto puro.
-- A renderização de listas em `estrutura-dados`, `arrays`, `estruturas-condicionais` e `local-storage` segue esse padrão.
+- Cards e resultados são montados com `document.createElement()` e preenchidos com `.textContent`.
+- A renderização de listas em `estrutura-dados`, `arrays`, `estruturas-condicionais` e `armazenamento-local` segue esse padrão.
 
 ### Validador matemático customizado
 
@@ -185,150 +188,33 @@ Todos os 17 HTMLs possuem uma meta tag de CSP no `<head>`, restringindo as orige
 
 **Desenvolvimento Front-End**
 - Estruturação com HTML5.
-- Estilização com Tailwind CSS.
+- Estilização com Tailwind CSS v4.
 - Organização de arquivos e camada compartilhada.
-- Construção de interfaces interativas.
+- Arquitetura Multi-Page estática.
 - Separação entre estrutura, estilo e comportamento.
 
 ---
 
-## 🛠 Tecnologias
+## ▶️ Como executar localmente
 
-### Front-End
+Requer **Node.js** e **npm** instalados.
 
-- **HTML5** — Estrutura e organização do conteúdo.
-- **Tailwind CSS** — Estilização e apresentação visual.
-- **JavaScript Vanilla (ES6+)** — Manipulação de arrays, objetos, índices, eventos e DOM.
-- **Phosphor Icons** — Ícones da interface (carregados via CSS, versão fixada).
+```bash
+npm install       # instala as dependências
 
-### Ferramentas
+npm run css:build # compila o Tailwind em src/shared/styles/styles.css
+npm run css:watch # recompila automaticamente durante o desenvolvimento
+```
 
-- **Visual Studio Code** — Ambiente de desenvolvimento.
-- **Live Server** — Execução local das páginas durante o desenvolvimento.
-- **Git** — Controle de versão.
-- **GitHub** — Hospedagem do código e acompanhamento da evolução do projeto.
+O CSS compilado é versionado, então o site funciona sem build. Para navegar, sirva a pasta `src/` com qualquer servidor estático (ex.: Live Server do VS Code ou `npx serve src`) e abra o `index.html` do Hub. Também é possível abrir `src/index.html` diretamente no navegador: todos os caminhos são relativos e os scripts são clássicos.
 
 ---
 
-## 🚀 Como executar o projeto
+## ☁️ Deploy (GitHub Pages)
 
-### 1. Clone o repositório
+O site é 100% estático: o workflow [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publica a pasta `src/` no GitHub Pages a cada push na `main`, usando `actions/upload-pages-artifact` e `actions/deploy-pages`. Não há bundler nem build de JavaScript; apenas o CSS do Tailwind, que já é versionado em `src/shared/styles/styles.css`.
 
-```bash
-git clone https://github.com/Dferreiraz/LogicJS.Lab.git
-```
-
-### 2. Entre na pasta do projeto
-
-```bash
-cd LogicJS.Lab
-```
-
-### 3. Abra o projeto
-
-Abra a pasta no Visual Studio Code:
-
-```bash
-code .
-```
-
-### 4. Execute no navegador
-
-Abra o arquivo `index.html` localizado na raiz do projeto.
-
-Você também pode utilizar a extensão **Live Server** no VS Code para executar a página localmente e facilitar os testes durante o desenvolvimento.
-
-> Como os HTMLs carregam scripts e estilos locais (`shared/`), execute o projeto por um servidor local (Live Server) em vez de abrir o arquivo diretamente via `file://`.
-
-Depois, navegue pelo menu principal para acessar os mini-projetos ou abra diretamente o `index.html` da pasta desejada.
-
----
-
-## 📂 Estrutura do projeto
-
-```text
-LogicJS.Lab/
-│
-├── index.html
-├── README.md
-│
-├── shared/
-│   ├── tailwind-config.js
-│   ├── logger.js
-│   └── assets/
-│       └── *.svg
-│
-├── calculadora/
-│   ├── index.html
-│   ├── scripts.js
-│   └── README.md
-│
-├── color-changer/
-│   ├── index.html
-│   ├── script.js
-│   └── README.md
-│
-├── counter/
-│   ├── index.html
-│   ├── script.js
-│   └── README.md
-│
-├── jogo-do-clique/
-│   ├── index.html
-│   ├── script.js
-│   └── README.md
-│
-├── reviews/
-│   ├── index.html
-│   ├── script.js
-│   └── README.md
-│
-├── variaveis/
-│   ├── index.html
-│   └── script.js
-│
-├── funcoes/
-│   ├── index.html
-│   └── script.js
-│
-├── arrays/
-│   ├── index.html
-│   └── script.js
-│
-├── operadores/
-│   ├── index.html
-│   └── script.js
-│
-├── estrutura-de-repeticao/
-│   ├── index.html
-│   └── script.js
-│
-├── estruturas-condicionais/
-│   ├── index.html
-│   └── script.js
-│
-├── estrutura-dados/
-│   ├── index.html
-│   └── script.js
-│
-├── tipo-de-dados/
-│   ├── index.html
-│   └── script.js
-│
-├── manipulacao-dom/
-│   ├── index.html
-│   └── script.js
-│
-├── consumo-api/
-│   ├── index.html
-│   ├── script.js
-│   └── README.md
-│
-└── local-storage/
-    ├── index.html
-    ├── script.js
-    └── README.md
-```
+> Em repositório de projeto (`usuario.github.io/repo`), todos os caminhos são relativos (`./` e `../../`), o que mantém CSS, favicons e scripts funcionando no subdiretório do Pages.
 
 ---
 
