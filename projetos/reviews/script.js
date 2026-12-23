@@ -1,6 +1,4 @@
-const card = document.getElementById('card');
-const img = document.getElementById('img');
-const name = document.getElementById('name');
+const nameEl = document.getElementById('name');
 const job = document.getElementById('job');
 const text = document.getElementById('text');
 const prevBtn = document.getElementById('prev-btn');
@@ -44,7 +42,7 @@ let currentItem = 4;
 
 let showReview = () => {
     const item = reviews[currentItem];
-    name.textContent = item.name;
+    nameEl.textContent = item.name;
     job.textContent = item.job;
     text.textContent = item.text;
 };

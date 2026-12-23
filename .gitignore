@@ -1,1 +1,18 @@
 node_modules/
+
+# Build e artefatos
+dist/
+coverage/
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db

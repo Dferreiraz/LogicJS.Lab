@@ -29,7 +29,7 @@ function testLet() {
 function testConst() {
     LogJS.append('console-output', "--- Iniciando teste com CONST ---");
     
-    const cpf = 1324343653465375237;
+    const cpf = '1324343653465375237';
     LogJS.append('console-output', `CPF armazenado: ${cpf}`);
     
     // Tenta mudar o valor (vai gerar erro)
