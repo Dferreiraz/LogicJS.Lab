@@ -12,8 +12,8 @@ function renderResultado(container, mensagem, classeCor) {
 function checkSinal() {
     const sinal = document.getElementById('sinal-input').value.trim().toLowerCase();
     const resDiv = document.getElementById('res-sinal');
-    let msg = "";
-    let color = "";
+    let msg;
+    let color;
 
     if (sinal === "verde") {
         msg = "VAI! Prossiga com segurança.";
@@ -37,8 +37,8 @@ function checkNota() {
     const rawNota = document.getElementById('nota-input').value.trim();
     const nota = Number(rawNota);
     const resDiv = document.getElementById('res-nota');
-    let msg = "";
-    let color = "";
+    let msg;
+    let color;
 
     // Number('') retorna 0; validamos o texto e usamos Number.isFinite.
     if (rawNota === '' || !Number.isFinite(nota)) {
@@ -67,7 +67,7 @@ function checkDia() {
     const dia = Number(rawDia);
     const resDiv = document.getElementById('res-dia');
     let nomeDia = "";
-    let color = "text-text-primary";
+    let color;
 
     // Rejeita vazio, valores não numéricos, decimais e fora do intervalo 1-7.
     if (rawDia === '' || !Number.isFinite(dia) || !Number.isInteger(dia) || dia < 1 || dia > 7) {

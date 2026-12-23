@@ -69,7 +69,7 @@ function analyzeType() {
     const type = typeof analyzedValue;
     
     // Define a cor baseada no tipo
-    let colorClass = '';
+    let colorClass;
     switch(type) {
         case 'string': colorClass = 'text-type-string'; break;
         case 'number': colorClass = 'text-type-number'; break;

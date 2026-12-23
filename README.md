@@ -8,9 +8,17 @@
 </p>
 
 <p align="center">
+  <a href="https://dferreiraz.github.io/LogicJS.Lab/">
+    <img src="https://img.shields.io/badge/%F0%9F%94%97_Demo_ao_vivo-GitHub_Pages-181717?style=flat&logo=github&logoColor=white" alt="Demo ao vivo no GitHub Pages">
+  </a>
+  <img src="https://img.shields.io/github/actions/workflow/status/Dferreiraz/LogicJS.Lab/ci.yml?branch=main&label=CI" alt="CI">
+  <img src="https://img.shields.io/github/license/Dferreiraz/LogicJS.Lab" alt="Licença MIT">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black" alt="JavaScript ES6+">
   <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
-  <img src="https://img.shields.io/badge/GitHub_Pages-181717?style=flat&logo=github&logoColor=white" alt="GitHub Pages">
+</p>
+
+<p align="center">
+  <a href="https://dferreiraz.github.io/LogicJS.Lab/"><strong>▶ Acessar a demo ao vivo</strong></a>
 </p>
 
 ---
@@ -71,13 +79,31 @@ LogicJS.Lab/
 │   └── styles/
 │       ├── main.css               # entrada do Tailwind CSS v4 + @theme
 │       └── styles.css             # CSS compilado (npm run css:build)
+├── tests/                         # testes com o runner nativo do Node (node --test)
+├── docs/screenshots/              # capturas desktop e mobile dos módulos
+├── .github/workflows/ci.yml        # lint + testes + build do CSS
 ├── img/                           # favicons SVG dos módulos e avatar
 │
+├── eslint.config.js
 ├── package.json
 └── README.md
 ```
 
-Cada módulo/projeto é independente: `index.html` + seus próprios arquivos na mesma pasta.
+Cada módulo/projeto é independente: `index.html` + seus próprios arquivos na mesma pasta. Quando a lógica pura é testável, ela fica em `logic.js` (carregado antes do `script.js` no navegador e importado pelos testes).
+
+---
+
+## 🖼️ Preview
+
+Capturas reais geradas em `docs/screenshots/` (desktop 1440×900 e mobile 390×844, sem overflow horizontal).
+
+| Módulo | Desktop | Mobile |
+|---|---|---|
+| **Hub principal** | <img src="./docs/screenshots/hub-desktop.png" width="420" alt="Hub principal (desktop)"> | <img src="./docs/screenshots/hub-mobile.png" width="180" alt="Hub principal (mobile)"> |
+| **Calculadora** | <img src="./docs/screenshots/calculadora-desktop.png" width="420" alt="Calculadora (desktop)"> | <img src="./docs/screenshots/calculadora-mobile.png" width="180" alt="Calculadora (mobile)"> |
+| **Task Manager** | <img src="./docs/screenshots/task-manager-desktop.png" width="420" alt="Task Manager (desktop)"> | <img src="./docs/screenshots/task-manager-mobile.png" width="180" alt="Task Manager (mobile)"> |
+| **Tabela Verdade** | <img src="./docs/screenshots/tabela-verdade-desktop.png" width="420" alt="Tabela Verdade (desktop)"> | <img src="./docs/screenshots/tabela-verdade-mobile.png" width="180" alt="Tabela Verdade (mobile)"> |
+| **Jogo do Clique** | <img src="./docs/screenshots/jogo-do-clique-desktop.png" width="420" alt="Jogo do Clique (desktop)"> | <img src="./docs/screenshots/jogo-do-clique-mobile.png" width="180" alt="Jogo do Clique (mobile)"> |
 
 ---
 
@@ -103,7 +129,7 @@ Rotas: `/fundamentos/<slug>/`
 | 13 | ES6 Moderno | [`13-es6-moderno`](./fundamentos/13-es6-moderno/) | Desestruturação, spread/rest, `?.`, `??` e templates |
 | 14 | Classes & POO | [`14-classes-poo`](./fundamentos/14-classes-poo/) | `class`, campos privados, getters e encapsulamento |
 
-## 🚀 Projetos práticos (5)
+## 🚀 Projetos práticos (6)
 
 Rotas: `/projetos/<nome>/`
 
@@ -202,6 +228,15 @@ npm run css:build # compila o Tailwind em shared/styles/styles.css
 npm run css:watch # recompila automaticamente durante o desenvolvimento
 ```
 
+### Qualidade e testes
+
+```bash
+npm run lint         # ESLint (flat config)
+npm run format       # Prettier
+npm run format:check # verifica a formatação
+npm test             # node --test (lógica pura da calculadora, storage e task manager)
+```
+
 O CSS compilado é versionado, então o site funciona sem build. Para navegar, sirva a raiz do repositório com qualquer servidor estático (ex.: Live Server do VS Code ou `npx serve .`) e abra o `index.html` do Hub. Também é possível abrir `index.html` diretamente no navegador: todos os caminhos são relativos e os scripts são clássicos.
 
 ---
@@ -211,6 +246,34 @@ O CSS compilado é versionado, então o site funciona sem build. Para navegar, s
 O site é 100% estático e é publicado diretamente da branch `main`, da raiz do repositório (`/(root)`), sem workflow de Actions. O CSS do Tailwind já é versionado em `shared/styles/styles.css`: rode `npm run css:build` quando mudar classes ou o tema e faça push.
 
 > Em repositório de projeto (`usuario.github.io/repo`), todos os caminhos são relativos (`./` e `../../`), o que mantém CSS, favicons e scripts funcionando no subdiretório do Pages.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Trilha de fundamentos (00 a 14) e 6 projetos práticos.
+- [x] Tema centralizado, camada compartilhada de logs e CSP em todas as páginas.
+- [x] Lint, formatação e testes automatizados com CI no GitHub Actions.
+- [x] Preview visual desktop/mobile.
+- [ ] Extrair o boilerplate de `<head>` repetido entre as páginas.
+- [ ] Tipagem via JSDoc (`// @ts-check`) e testes de UI com Playwright.
+- [ ] Auditoria de acessibilidade (Lighthouse/axe).
+
+---
+
+## 🤝 Contribuição
+
+Contribuições são bem-vindas. Para propor algo:
+
+1. Faça um fork e crie uma branch descritiva (`feat/minha-melhoria`).
+2. Rode `npm install`, `npm run lint` e `npm test` antes de abrir o PR.
+3. Descreva a mudança e envie um Pull Request para a `main`.
+
+---
+
+## 📄 Licença
+
+Distribuído sob a licença **MIT**. Veja [`LICENSE`](./LICENSE) para os detalhes.
 
 ---
 

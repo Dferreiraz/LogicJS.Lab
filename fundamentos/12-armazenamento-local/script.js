@@ -39,26 +39,8 @@ function carregarDados() {
 
         const parseado = JSON.parse(dados);
 
-        if (!Array.isArray(parseado)) return [];
-
-        const ids = new Set();
-
-        // Descarta registros corrompidos e garante IDs únicos.
-        return parseado
-            .filter((tarefa) => tarefa && typeof tarefa.texto === "string" && tarefa.texto.trim())
-            .map((tarefa) => {
-                const idValido =
-                    typeof tarefa.id === "string" && tarefa.id && !ids.has(tarefa.id);
-                const id = idValido ? tarefa.id : gerarId();
-
-                ids.add(id);
-
-                return {
-                    id,
-                    texto: tarefa.texto.trim(),
-                    concluida: Boolean(tarefa.concluida),
-                };
-            });
+        // Descarta registros corrompidos e garante IDs únicos (logic.js).
+        return StorageLogic.normalizarTarefas(parseado, gerarId);
     } catch (erro) {
         console.error("Não foi possível carregar as tarefas:", erro);
         return [];
